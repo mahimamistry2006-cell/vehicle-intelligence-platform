@@ -1,0 +1,22 @@
+text,intent
+"I want to claim insurance for my damaged car",insurance_claim
+"How can I file an insurance claim?",insurance_claim
+"My vehicle was damaged in an accident and I need insurance",insurance_claim
+"I want to repair a scratch on my car",damage_repair
+"My car has a dent on the rear bumper",damage_repair
+"The front windshield is broken",damage_repair
+"I want to book a car service",service_booking
+"Can I schedule a vehicle maintenance appointment?",service_booking
+"I need an appointment for my bike servicing",service_booking
+"How much will repairing my car cost?",repair_inquiry
+"Can you provide an estimate for bumper repair?",repair_inquiry
+"What is the price of replacing a windshield?",repair_inquiry
+"When will my vehicle be ready?",service_status
+"Please tell me the status of my car repair",service_status
+"Has my vehicle servicing been completed?",service_status
+"My engine is making strange noises",mechanical_issue
+"My car brakes are not working properly",mechanical_issue
+"My vehicle battery is not starting",mechanical_issue
+"Hello, I need information about your services",general_inquiry
+"What services do you provide?",general_inquiry
+"Can you help me with vehicle maintenance information?",general_inquiry

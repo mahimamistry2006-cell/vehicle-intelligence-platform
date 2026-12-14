@@ -1,0 +1,26 @@
+<annotation>
+	<folder>images</folder>
+	<filename>80.jpg</filename>
+	<path>d:\Users\Eashan\Desktop\Mask RCNN\Dataset\stage-3.2\images\80.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1600</width>
+		<height>1200</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>Level-3</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>454</xmin>
+			<ymin>305</ymin>
+			<xmax>1154</xmax>
+			<ymax>1009</ymax>
+		</bndbox>
+	</object>
+</annotation>
