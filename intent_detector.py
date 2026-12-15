@@ -3,23 +3,34 @@ import joblib
 from pathlib import Path
 
 
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_PATH = (
+    BASE_DIR
+    / "models"
+    / "intent_classifier"
+    / "intent_model.pkl"
+)
+
+
 class IntentDetector:
 
     def __init__(self):
 
-        model_path = Path(
-            "models/intent_classifier/intent_model.pkl"
-        )
-
-        if not model_path.exists():
+        if not MODEL_PATH.exists():
             raise FileNotFoundError(
-                "Trained intent model not found. "
+                f"Intent model not found: {MODEL_PATH}. "
                 "Run train_intent.py first."
             )
 
-        self.model = joblib.load(model_path)
+        self.model = joblib.load(MODEL_PATH)
 
         print("ML Intent Detector initialized successfully.")
+
+        print(
+            "Available intent classes:",
+            list(self.model.classes_)
+        )
 
     def predict(self, customer_message):
 
@@ -41,11 +52,19 @@ class IntentDetector:
 
         confidence = float(probabilities[best_index])
 
+        # Confidence-based review
+        needs_review = confidence < 0.60
+
         return {
             "customer_message": customer_message,
             "customer_intent": predicted_intent,
             "confidence": round(confidence, 4),
-            "needs_review": confidence < 0.60
+            "needs_review": needs_review,
+            "prediction_status": (
+                "needs_review"
+                if needs_review
+                else "predicted"
+            )
         }
 
 
@@ -56,11 +75,12 @@ if __name__ == "__main__":
     detector = IntentDetector()
 
     messages = [
-        "My product is not working properly",
-        "I want to cancel my order",
-        "I want a refund for my purchase",
+        "My car has a dent",
+        "I want to claim insurance for my car",
+        "Please repair my damaged vehicle",
+        "I need vehicle servicing",
         "I have a billing problem",
-        "I need information about this product"
+        "I need information about a product"
     ]
 
     for message in messages:
